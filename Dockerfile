@@ -3,11 +3,9 @@ FROM gcc:latest
 WORKDIR /app
 COPY . .
 
-# إذا كان المشروع يحتوي على Makefile استخدم:
-RUN make
+# بناء محمول (AVX2 + FMA) بدل -march=native حتى لا يرتبط الملف بمعالج جهاز البناء
+RUN make portable
 
-# أما إذا كان ملف C واحد (مثلاً main.c)، استبدل السطر أعلاه بـ:
-# RUN gcc main.c -o app -lm -O3
-
-# أمر التشغيل (استبدل ./kimi باسم الملف التنفيذي الناتج)
-CMD ["./kimi"]
+# المحرك أداة سطر أوامر والملف الناتج هو bin/k3
+# لتشغيل النموذج: ./bin/k3 <model_dir> --prompt "..."
+CMD ["./bin/k3", "--help"]
