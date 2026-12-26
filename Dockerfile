@@ -10,4 +10,4 @@ RUN make
 # RUN gcc main.c -o app -lm -O3
 
 # أمر التشغيل (استبدل ./kimi باسم الملف التنفيذي الناتج)
-CMD ["./kimi"]
+CMD ["./bin/k3", "--help"]
